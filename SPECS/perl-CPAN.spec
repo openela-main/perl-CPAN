@@ -10,7 +10,7 @@
 
 Name:           perl-CPAN
 Version:        2.29
-Release:        3%{?dist}
+Release:        5%{?dist}
 Summary:        Query, download and build perl modules from CPAN sites
 License:        GPL+ or Artistic
 URL:            https://metacpan.org/release/CPAN
@@ -24,6 +24,8 @@ Patch2:         CPAN-2.32-s-gpg-gpg-in-system-add-quotes-where-needed.patch
 Patch3:         CPAN-2.32-s-dev-null-devnull.patch
 # CVE-2023-31484 - Add verify_SSL => 1
 Patch4:         CPAN-2.35-Add-verify-SSL.patch
+# Update man page to provide notes about first run
+Patch5:         CPAN-2.29-Add-notes-about-first-configuration.patch
 BuildArch:      noarch
 BuildRequires:  coreutils
 BuildRequires:  findutils
@@ -262,11 +264,12 @@ with "%{_libexecdir}/%{name}/test".
 
 %prep
 %setup -q -n CPAN-%{version}
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
+%patch -P0 -p1
+%patch -P1 -p1
+%patch -P2 -p1
+%patch -P3 -p1
+%patch -P4 -p1
+%patch -P5 -p1
 # Change configuration name
 find -type f -exec perl -i -pe 's/XCPANCONFIGNAMEX/cpan/g' {} \;
 # Remove bundled modules
@@ -336,6 +339,13 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Mar 03 2025 Jitka Plesnikova <jplesnik@redhat.com> - 2.29-5
+- Resolves: RHEL-77187 - Update man page
+
+* Thu Feb 13 2025 Jitka Plesnikova <jplesnik@redhat.com> - 2.29-4
+- Resolves: RHEL-77187
+- Fix permission for creating site directories
+
 * Tue Aug 01 2023 Michal Josef Špaček <mspacek@redhat.com> - 2.29-3
 - Resolves: rhbz#2218907 - Fix CVE-2023-31484
 

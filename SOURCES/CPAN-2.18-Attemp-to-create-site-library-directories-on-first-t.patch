@@ -33,7 +33,7 @@ index 531c115..8d82795 100644
 +            $CPAN::Frontend->mywarn(sprintf(
 +                    qq{Perl site library directory "%s" does not exist.\n},
 +                $_));
-+            File::Path::make_path($_, { error => \my $failure });
++            File::Path::make_path($_, { error => \my $failure, chmod => 0755 });
 +            if (@$failure) {
 +                $CPAN::Frontend->mywarn(sprintf(
 +                        qq{Perl site library directory "%s" } .
